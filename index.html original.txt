@@ -1,0 +1,793 @@
+
+js_content = '''/* ============================================
+   KUWENI T-SHIRTS - SCRIPT.JS
+   Modern Fashion Store JavaScript
+   ============================================ */
+
+// ============================================
+// PRODUCT DATA
+// ============================================
+const products = [
+    {
+        id: 1,
+        name: "Classic White Tee",
+        category: "men",
+        price: 2490,
+        originalPrice: 2990,
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=400&fit=crop",
+        badge: "sale",
+        description: "A timeless classic white t-shirt made from 100% premium cotton. Perfect for any casual occasion."
+    },
+    {
+        id: 2,
+        name: "Vintage Graphic Tee",
+        category: "graphic",
+        price: 3290,
+        originalPrice: null,
+        image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=400&h=400&fit=crop",
+        badge: "new",
+        description: "Bold vintage-inspired graphic print on ultra-soft cotton fabric. Make a statement with this unique design."
+    },
+    {
+        id: 3,
+        name: "Premium Black Tee",
+        category: "premium",
+        price: 4590,
+        originalPrice: 5490,
+        image: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=400&h=400&fit=crop",
+        badge: "premium",
+        description: "Luxury heavyweight cotton with reinforced stitching. The ultimate premium basic for your wardrobe."
+    },
+    {
+        id: 4,
+        name: "Oversized Street Tee",
+        category: "oversized",
+        price: 3890,
+        originalPrice: null,
+        image: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=400&h=400&fit=crop",
+        badge: "new",
+        description: "Relaxed oversized fit with dropped shoulders. Perfect for streetwear style and ultimate comfort."
+    },
+    {
+        id: 5,
+        name: "Women's Floral Tee",
+        category: "women",
+        price: 2890,
+        originalPrice: 3490,
+        image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400&h=400&fit=crop",
+        badge: "sale",
+        description: "Elegant floral design on breathable cotton. A feminine touch for your everyday look."
+    },
+    {
+        id: 6,
+        name: "Minimalist Logo Tee",
+        category: "men",
+        price: 2190,
+        originalPrice: null,
+        image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400&h=400&fit=crop",
+        badge: null,
+        description: "Clean minimalist design with subtle Kuweni logo embroidery. Understated elegance for daily wear."
+    },
+    {
+        id: 7,
+        name: "Premium Striped Tee",
+        category: "premium",
+        price: 4990,
+        originalPrice: null,
+        image: "https://images.unsplash.com/photo-1627225924765-45d223de6d95?w=400&h=400&fit=crop",
+        badge: "premium",
+        description: "Sophisticated striped pattern with premium fabric blend. Elevate your casual style effortlessly."
+    },
+    {
+        id: 8,
+        name: "Urban Graphic Tee",
+        category: "graphic",
+        price: 3590,
+        originalPrice: 4290,
+        image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=400&h=400&fit=crop",
+        badge: "sale",
+        description: "Urban-inspired graphic artwork with vibrant colors. Express your personality with this bold piece."
+    }
+];
+
+const newArrivals = [
+    {
+        id: 9,
+        name: "Summer Vibes Tee",
+        category: "women",
+        price: 2790,
+        image: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=400&h=400&fit=crop",
+        description: "Bright and cheerful summer design perfect for warm days."
+    },
+    {
+        id: 10,
+        name: "Retro Band Tee",
+        category: "graphic",
+        price: 3490,
+        image: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=400&h=400&fit=crop",
+        description: "Vintage band-inspired graphic for music lovers."
+    },
+    {
+        id: 11,
+        name: "Cotton Comfort Tee",
+        category: "men",
+        price: 2290,
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=400&fit=crop",
+        description: "Ultra-soft cotton comfort for all-day wear."
+    },
+    {
+        id: 12,
+        name: "Elegant Oversized",
+        category: "oversized",
+        price: 4190,
+        image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=400&h=400&fit=crop",
+        description: "Elegant oversized fit with premium fabric quality."
+    },
+    {
+        id: 13,
+        name: "Tropical Print Tee",
+        category: "women",
+        price: 3190,
+        image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400&h=400&fit=crop",
+        description: "Tropical paradise print for vacation vibes."
+    },
+    {
+        id: 14,
+        name: "Monochrome Premium",
+        category: "premium",
+        price: 5290,
+        image: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=400&h=400&fit=crop",
+        description: "Monochrome premium collection piece with subtle details."
+    }
+];
+
+const reviews = [
+    {
+        id: 1,
+        name: "Amara Silva",
+        avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        rating: 5,
+        text: "Absolutely love the quality of Kuweni t-shirts! The fabric is so soft and the fit is perfect. I've ordered 5 times already and every piece exceeds my expectations."
+    },
+    {
+        id: 2,
+        name: "Dinesh Perera",
+        avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        rating: 5,
+        text: "Fast delivery across Sri Lanka and the packaging was beautiful. The oversized tees are my favorite - so comfortable and stylish. Highly recommend!"
+    },
+    {
+        id: 3,
+        name: "Nisha Fernando",
+        avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop",
+        rating: 4,
+        text: "Great selection of designs and the prices are very reasonable for the quality you get. The graphic tees have such unique artwork. Will definitely shop again!"
+    }
+];
+
+// ============================================
+// STATE MANAGEMENT
+// ============================================
+let cart = JSON.parse(localStorage.getItem('kuweni_cart')) || [];
+let currentFilter = 'all';
+let sliderPosition = 0;
+let isDarkMode = localStorage.getItem('kuweni_darkmode') === 'true';
+
+// ============================================
+// DOM ELEMENTS
+// ============================================
+const loadingScreen = document.getElementById('loading-screen');
+const header = document.getElementById('header');
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const mobileNav = document.getElementById('mobileNav');
+const cartToggle = document.getElementById('cartToggle');
+const cartSidebar = document.getElementById('cartSidebar');
+const cartOverlay = document.getElementById('cartOverlay');
+const cartClose = document.getElementById('cartClose');
+const cartItems = document.getElementById('cartItems');
+const cartTotal = document.getElementById('cartTotal');
+const cartCount = document.getElementById('cartCount');
+const productsGrid = document.getElementById('productsGrid');
+const newArrivalsSlider = document.getElementById('newArrivalsSlider');
+const reviewsGrid = document.getElementById('reviewsGrid');
+const searchToggle = document.getElementById('searchToggle');
+const searchOverlay = document.getElementById('searchOverlay');
+const searchClose = document.getElementById('searchClose');
+const searchInput = document.getElementById('searchInput');
+const searchResults = document.getElementById('searchResults');
+const themeToggle = document.getElementById('themeToggle');
+const backToTop = document.getElementById('backToTop');
+const modalOverlay = document.getElementById('modalOverlay');
+const quickViewModal = document.getElementById('quickViewModal');
+const modalClose = document.getElementById('modalClose');
+const modalContent = document.getElementById('modalContent');
+const toastContainer = document.getElementById('toastContainer');
+const checkoutBtn = document.getElementById('checkoutBtn');
+const contactForm = document.getElementById('contactForm');
+const newsletterForm = document.getElementById('newsletterForm');
+const sliderPrev = document.getElementById('sliderPrev');
+const sliderNext = document.getElementById('sliderNext');
+
+// ============================================
+// LOADING SCREEN
+// ============================================
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        loadingScreen.classList.add('hidden');
+    }, 1500);
+});
+
+// ============================================
+// HEADER SCROLL EFFECT
+// ============================================
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+    } else {
+        header.classList.remove('scrolled');
+    }
+    
+    // Back to top button
+    if (window.scrollY > 500) {
+        backToTop.classList.add('visible');
+    } else {
+        backToTop.classList.remove('visible');
+    }
+});
+
+backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ============================================
+// MOBILE MENU
+// ============================================
+mobileMenuBtn.addEventListener('click', () => {
+    mobileMenuBtn.classList.toggle('active');
+    mobileNav.classList.toggle('active');
+    document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+});
+
+document.querySelectorAll('.mobile-nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+        mobileMenuBtn.classList.remove('active');
+        mobileNav.classList.remove('active');
+        document.body.style.overflow = '';
+    });
+});
+
+// ============================================
+// DARK MODE TOGGLE
+// ============================================
+function applyTheme() {
+    if (isDarkMode) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    } else {
+        document.documentElement.removeAttribute('data-theme');
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+    }
+}
+
+themeToggle.addEventListener('click', () => {
+    isDarkMode = !isDarkMode;
+    localStorage.setItem('kuweni_darkmode', isDarkMode);
+    applyTheme();
+});
+
+applyTheme();
+
+// ============================================
+// SEARCH FUNCTIONALITY
+// ============================================
+searchToggle.addEventListener('click', () => {
+    searchOverlay.classList.add('active');
+    searchInput.focus();
+    document.body.style.overflow = 'hidden';
+});
+
+searchClose.addEventListener('click', closeSearch);
+
+searchOverlay.addEventListener('click', (e) => {
+    if (e.target === searchOverlay) closeSearch();
+});
+
+function closeSearch() {
+    searchOverlay.classList.remove('active');
+    searchInput.value = '';
+    searchResults.innerHTML = '';
+    document.body.style.overflow = '';
+}
+
+searchInput.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase().trim();
+    if (query.length < 2) {
+        searchResults.innerHTML = '';
+        return;
+    }
+    
+    const filtered = products.filter(p => 
+        p.name.toLowerCase().includes(query) || 
+        p.category.toLowerCase().includes(query)
+    );
+    
+    renderSearchResults(filtered);
+});
+
+function renderSearchResults(results) {
+    if (results.length === 0) {
+        searchResults.innerHTML = '<p style="color: rgba(255,255,255,0.6); text-align: center; padding: 20px;">No products found</p>';
+        return;
+    }
+    
+    searchResults.innerHTML = results.map(product => `
+        <div class="search-result-item" onclick="quickView(${product.id}); closeSearch();">
+            <img src="${product.image}" alt="${product.name}">
+            <div>
+                <h4>${product.name}</h4>
+                <p>LKR ${product.price.toLocaleString()}</p>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ============================================
+// CART FUNCTIONALITY
+// ============================================
+function openCart() {
+    cartSidebar.classList.add('active');
+    cartOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeCart() {
+    cartSidebar.classList.remove('active');
+    cartOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+cartToggle.addEventListener('click', openCart);
+cartClose.addEventListener('click', closeCart);
+cartOverlay.addEventListener('click', closeCart);
+
+function addToCart(productId) {
+    const product = products.find(p => p.id === productId) || newArrivals.find(p => p.id === productId);
+    if (!product) return;
+    
+    const existingItem = cart.find(item => item.id === productId);
+    
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            image: product.image,
+            quantity: 1
+        });
+    }
+    
+    saveCart();
+    renderCart();
+    showToast('Added to cart!', 'success');
+    
+    // Animate cart icon
+    cartToggle.classList.add('bounce');
+    setTimeout(() => cartToggle.classList.remove('bounce'), 300);
+}
+
+function removeFromCart(productId) {
+    cart = cart.filter(item => item.id !== productId);
+    saveCart();
+    renderCart();
+    showToast('Removed from cart', 'success');
+}
+
+function updateQuantity(productId, change) {
+    const item = cart.find(item => item.id === productId);
+    if (!item) return;
+    
+    item.quantity += change;
+    
+    if (item.quantity <= 0) {
+        removeFromCart(productId);
+        return;
+    }
+    
+    saveCart();
+    renderCart();
+}
+
+function saveCart() {
+    localStorage.setItem('kuweni_cart', JSON.stringify(cart));
+}
+
+function renderCart() {
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    cartCount.textContent = totalItems;
+    
+    if (cart.length === 0) {
+        cartItems.innerHTML = `
+            <div class="cart-empty">
+                <i class="fas fa-shopping-bag"></i>
+                <p>Your cart is empty</p>
+            </div>
+        `;
+        cartTotal.textContent = 'LKR 0.00';
+        return;
+    }
+    
+    cartItems.innerHTML = cart.map(item => `
+        <div class="cart-item">
+            <div class="cart-item-img">
+                <img src="${item.image}" alt="${item.name}">
+            </div>
+            <div class="cart-item-details">
+                <div class="cart-item-name">${item.name}</div>
+                <div class="cart-item-price">LKR ${item.price.toLocaleString()}</div>
+                <div class="cart-item-actions">
+                    <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)"><i class="fas fa-minus"></i></button>
+                    <span class="cart-item-qty">${item.quantity}</span>
+                    <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)"><i class="fas fa-plus"></i></button>
+                    <button class="cart-item-remove" onclick="removeFromCart(${item.id})"><i class="fas fa-trash"></i></button>
+                </div>
+            </div>
+        </div>
+    `).join('');
+    
+    const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    cartTotal.textContent = `LKR ${total.toLocaleString()}.00`;
+}
+
+checkoutBtn.addEventListener('click', () => {
+    if (cart.length === 0) {
+        showToast('Your cart is empty!', 'error');
+        return;
+    }
+    showToast('Checkout coming soon!', 'success');
+});
+
+// ============================================
+// PRODUCT RENDERING
+// ============================================
+function renderProducts(filter = 'all') {
+    const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+    
+    productsGrid.innerHTML = filtered.map((product, index) => `
+        <div class="product-card fade-in" style="animation-delay: ${index * 0.1}s">
+            <div class="product-image">
+                <img src="${product.image}" alt="${product.name}" loading="lazy">
+                ${product.badge ? `<div class="product-badges"><span class="badge badge-${product.badge}">${product.badge}</span></div>` : ''}
+                <div class="product-actions">
+                    <button class="product-action-btn" onclick="addToCart(${product.id})" title="Add to Cart">
+                        <i class="fas fa-shopping-bag"></i>
+                    </button>
+                    <button class="product-action-btn" onclick="quickView(${product.id})" title="Quick View">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="product-info">
+                <div class="product-category">${product.category}</div>
+                <h3 class="product-name">${product.name}</h3>
+                <div class="product-price">
+                    <span class="price-current">LKR ${product.price.toLocaleString()}</span>
+                    ${product.originalPrice ? `<span class="price-original">LKR ${product.originalPrice.toLocaleString()}</span>` : ''}
+                </div>
+            </div>
+        </div>
+    `).join('');
+    
+    // Trigger fade-in animations
+    setTimeout(() => {
+        document.querySelectorAll('.product-card.fade-in').forEach(card => {
+            card.classList.add('visible');
+        });
+    }, 100);
+}
+
+// Filter buttons
+document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderProducts(currentFilter);
+    });
+});
+
+// Category cards click
+document.querySelectorAll('.category-card').forEach(card => {
+    card.addEventListener('click', () => {
+        const category = card.dataset.category;
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.filter === category);
+        });
+        currentFilter = category;
+        renderProducts(category);
+        document.getElementById('featured').scrollIntoView({ behavior: 'smooth' });
+    });
+});
+
+// ============================================
+// NEW ARRIVALS SLIDER
+// ============================================
+function renderNewArrivals() {
+    newArrivalsSlider.innerHTML = newArrivals.map((product, index) => `
+        <div class="new-arrival-card" style="animation-delay: ${index * 0.1}s">
+            <div class="new-arrival-img">
+                <img src="${product.image}" alt="${product.name}" loading="lazy">
+            </div>
+            <div class="new-arrival-info">
+                <div class="product-category">${product.category}</div>
+                <h3 class="product-name">${product.name}</h3>
+                <div class="product-price">
+                    <span class="price-current">LKR ${product.price.toLocaleString()}</span>
+                </div>
+                <button class="btn btn-primary btn-full" style="margin-top: 12px;" onclick="addToCart(${product.id})">
+                    <i class="fas fa-shopping-bag"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function updateSlider() {
+    const cards = document.querySelectorAll('.new-arrival-card');
+    if (cards.length === 0) return;
+    
+    const cardWidth = cards[0].offsetWidth + 24; // including gap
+    const visibleCards = window.innerWidth > 992 ? 4 : window.innerWidth > 768 ? 3 : window.innerWidth > 480 ? 2 : 1;
+    const maxPosition = Math.max(0, cards.length - visibleCards);
+    
+    sliderPosition = Math.max(0, Math.min(sliderPosition, maxPosition));
+    newArrivalsSlider.style.transform = `translateX(-${sliderPosition * cardWidth}px)`;
+    
+    sliderPrev.disabled = sliderPosition === 0;
+    sliderNext.disabled = sliderPosition >= maxPosition;
+}
+
+sliderPrev.addEventListener('click', () => {
+    sliderPosition--;
+    updateSlider();
+});
+
+sliderNext.addEventListener('click', () => {
+    sliderPosition++;
+    updateSlider();
+});
+
+window.addEventListener('resize', updateSlider);
+
+// ============================================
+// REVIEWS RENDERING
+// ============================================
+function renderReviews() {
+    reviewsGrid.innerHTML = reviews.map(review => `
+        <div class="review-card fade-in">
+            <div class="review-header">
+                <div class="review-avatar">
+                    <img src="${review.avatar}" alt="${review.name}">
+                </div>
+                <div class="review-meta">
+                    <h4>${review.name}</h4>
+                    <div class="review-stars">
+                        ${Array(5).fill(0).map((_, i) => 
+                            `<i class="fas fa-star${i < review.rating ? '' : '-o'}"></i>`
+                        ).join('')}
+                    </div>
+                </div>
+            </div>
+            <p class="review-text">${review.text}</p>
+        </div>
+    `).join('');
+}
+
+// ============================================
+// QUICK VIEW MODAL
+// ============================================
+function quickView(productId) {
+    const product = products.find(p => p.id === productId) || newArrivals.find(p => p.id === productId);
+    if (!product) return;
+    
+    modalContent.innerHTML = `
+        <div class="modal-image">
+            <img src="${product.image}" alt="${product.name}">
+        </div>
+        <div class="modal-details">
+            <div class="product-category">${product.category}</div>
+            <h3>${product.name}</h3>
+            <div class="product-price">
+                <span class="price-current">LKR ${product.price.toLocaleString()}</span>
+                ${product.originalPrice ? `<span class="price-original">LKR ${product.originalPrice.toLocaleString()}</span>` : ''}
+            </div>
+            <p class="modal-description">${product.description}</p>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="addToCart(${product.id}); closeModal();">
+                    <i class="fas fa-shopping-bag"></i> Add to Cart
+                </button>
+                <button class="btn btn-outline" onclick="closeModal()">Continue Shopping</button>
+            </div>
+        </div>
+    `;
+    
+    modalOverlay.classList.add('active');
+    quickViewModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    modalOverlay.classList.remove('active');
+    quickViewModal.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+modalClose.addEventListener('click', closeModal);
+modalOverlay.addEventListener('click', closeModal);
+
+// ============================================
+// TOAST NOTIFICATIONS
+// ============================================
+function showToast(message, type = 'success') {
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `
+        <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+        <span class="toast-message">${message}</span>
+        <button class="toast-close" onclick="this.parentElement.remove()">
+            <i class="fas fa-times"></i>
+        </button>
+    `;
+    
+    toastContainer.appendChild(toast);
+    
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(100px)';
+        setTimeout(() => toast.remove(), 400);
+    }, 3000);
+}
+
+// ============================================
+// FORM VALIDATION
+// ============================================
+contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    const name = document.getElementById('contactName').value.trim();
+    const email = document.getElementById('contactEmail').value.trim();
+    const message = document.getElementById('contactMessage').value.trim();
+    
+    if (!name || !email || !message) {
+        showToast('Please fill in all required fields', 'error');
+        return;
+    }
+    
+    if (!isValidEmail(email)) {
+        showToast('Please enter a valid email address', 'error');
+        return;
+    }
+    
+    showToast('Message sent successfully! We will get back to you soon.', 'success');
+    contactForm.reset();
+});
+
+newsletterForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    const email = newsletterForm.querySelector('input[type="email"]').value.trim();
+    
+    if (!isValidEmail(email)) {
+        showToast('Please enter a valid email address', 'error');
+        return;
+    }
+    
+    showToast('Thank you for subscribing to our newsletter!', 'success');
+    newsletterForm.reset();
+});
+
+function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+// ============================================
+// SCROLL ANIMATIONS (Intersection Observer)
+// ============================================
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, observerOptions);
+
+// Observe elements for fade-in
+function observeElements() {
+    document.querySelectorAll('.fade-in').forEach(el => {
+        fadeObserver.observe(el);
+    });
+}
+
+// ============================================
+// ACTIVE NAV LINK ON SCROLL
+// ============================================
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+
+window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (window.scrollY >= sectionTop) {
+            current = section.getAttribute('id');
+        }
+    });
+    
+    navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+            link.classList.add('active');
+        }
+    });
+});
+
+// ============================================
+// KEYBOARD SHORTCUTS
+// ============================================
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        closeSearch();
+        closeCart();
+        closeModal();
+    }
+});
+
+// ============================================
+// INITIALIZATION
+// ============================================
+function init() {
+    renderProducts();
+    renderNewArrivals();
+    renderReviews();
+    renderCart();
+    
+    setTimeout(() => {
+        updateSlider();
+        observeElements();
+    }, 100);
+}
+
+init();
+
+// Re-observe after products render
+setTimeout(() => {
+    observeElements();
+}, 500);
+
+// Add bounce animation for cart icon
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes bounce {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+    }
+    .bounce {
+        animation: bounce 0.3s ease;
+    }
+`;
+document.head.appendChild(style);
+
+console.log('Kuweni T-Shirts - Ready!');
+'''
+
+with open('/mnt/agents/output/script.js', 'w', encoding='utf-8') as f:
+    f.write(js_content)
+
+print("script.js saved successfully")
+print(f"Size: {len(js_content)} characters")
